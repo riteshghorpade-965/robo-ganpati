@@ -1,0 +1,97 @@
+#include <Servo.h>
+
+// --------------------
+// Pin Definitions
+// --------------------
+#define SERVO_PIN 9
+#define MOTOR_PIN 8
+
+// RGB LED pins
+#define RED_PIN 3
+#define GREEN_PIN 5
+#define BLUE_PIN 6
+
+Servo handServo;
+
+// --------------------
+// Setup
+// --------------------
+void setup() {
+  Serial.begin(9600);
+
+  // Servo
+  handServo.attach(SERVO_PIN);
+  handServo.write(90);
+
+  // DC Motor
+  pinMode(MOTOR_PIN, OUTPUT);
+  digitalWrite(MOTOR_PIN, LOW);
+
+  // RGB LED
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+
+  Serial.println("Robo Ganpati Started");
+
+  // Start heart motor
+  digitalWrite(MOTOR_PIN, HIGH);
+}
+
+// --------------------
+// Main Loop
+// --------------------
+void loop() {
+
+  // --------------------
+  // Hand Movement
+  // --------------------
+
+  handServo.write(30);
+  delay(800);
+
+  handServo.write(90);
+  delay(800);
+
+  handServo.write(150);
+  delay(800);
+
+  handServo.write(90);
+  delay(800);
+
+
+  // --------------------
+  // RGB Lighting
+  // --------------------
+
+  setColor(255, 0, 0);       // Red
+  delay(500);
+
+  setColor(0, 255, 0);       // Green
+  delay(500);
+
+  setColor(0, 0, 255);       // Blue
+  delay(500);
+
+  setColor(255, 0, 255);     // Purple
+  delay(500);
+
+  setColor(255, 255, 0);     // Yellow
+  delay(500);
+
+  setColor(0, 255, 255);     // Cyan
+  delay(500);
+
+  setColor(255, 255, 255);   // White
+  delay(500);
+}
+
+// --------------------
+// RGB Color Function
+// --------------------
+void setColor(int red, int green, int blue) {
+
+  analogWrite(RED_PIN, red);
+  analogWrite(GREEN_PIN, green);
+  analogWrite(BLUE_PIN, blue);
+}
